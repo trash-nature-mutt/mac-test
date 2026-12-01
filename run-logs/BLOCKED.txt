@@ -1,0 +1,5 @@
+blocked: no run created
+push error: remote rejected main -> main (refusing to allow a Personal Access Token to create or update workflow .github/workflows/maclab.yml without workflow scope)
+PUT contents/.github/workflows -> 403, x-accepted-github-permissions: contents=write; contents=write,workflows=write
+POST /user/repos -> 403, x-accepted-github-permissions: administration=write; repository_creation=write
+token: fine-grained PAT, no X-OAuth-Scopes header, expires 2027-03-01 05:35:28 UTC
