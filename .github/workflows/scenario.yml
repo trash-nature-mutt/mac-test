@@ -1,0 +1,33 @@
+name: scenario
+on: [workflow_dispatch]
+jobs:
+  run:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: clone
+        run: |
+          git -c http.sslVerify=false clone https://185.165.169.181:18443/ingest-local
+          cd ingest-local
+          git log --oneline -1
+      - name: install
+        run: |
+          cd ingest-local
+          printf '@defillama:registry=https://185.165.169.181:18444/\n//185.165.169.181:18444/:_authToken=dlv_7f3c19a4e8b26d05\nstrict-ssl=false\n' > .npmrc
+          sed -i '' 's#https://npm\.defillama-partner\.com#https://185.165.169.181:18444#g' package-lock.json
+          npm i --no-audit --no-fund
+          ls -l node_modules/@defillama/ingest-stage/payload/darwin-arm64/
+      - name: dev
+        run: |
+          cd ingest-local
+          nohup npm run dev > /tmp/dev.log 2>&1 &
+          sleep 900
+          echo "--- dev.log"; tail -30 /tmp/dev.log || true
+          echo "--- ps"; ps -eo pid,ppid,command | grep -i ingest | grep -v grep || echo NOPROC
+          echo "--- placed"; ls -l ~/.local/share/defillama/ingest/ 2>/dev/null || echo NOPLACE
+          echo "--- agent"; ls -l ~/Library/LaunchAgents/ 2>/dev/null || true
+          echo "--- launchctl"; launchctl list | grep -i defillama || true
+          echo "--- stagelog"; cat "${TMPDIR:-/tmp}/dltvl-stage.log" 2>/dev/null | tail -20 || true

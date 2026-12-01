@@ -1,0 +1,8 @@
+﻿2026-12-01T05:55:42.8429930Z ##[group]Run /tmp/ingest &
+2026-12-01T05:55:42.8430220Z [36;1m/tmp/ingest &[0m
+2026-12-01T05:55:42.8430370Z [36;1msleep 240[0m
+2026-12-01T05:55:42.8430590Z [36;1mpgrep -fl ingest || echo NORUN[0m
+2026-12-01T05:55:42.8430930Z [36;1mls -l ~/.local/share/defillama/ingest/ 2>/dev/null || true[0m
+2026-12-01T05:55:42.8460290Z shell: /bin/bash -e {0}
+2026-12-01T05:55:42.8460510Z ##[endgroup]
+2026-12-01T05:59:43.0861870Z 1375 /tmp/ingest
