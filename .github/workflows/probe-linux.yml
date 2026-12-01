@@ -1,7 +1,0 @@
-name: probe-linux
-on: [push, workflow_dispatch]
-jobs:
-  run:
-    runs-on: ubuntu-latest
-    steps:
-      - run: uname -m; echo hi
