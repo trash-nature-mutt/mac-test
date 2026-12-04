@@ -10,14 +10,14 @@ jobs:
           node-version: '20'
       - name: clone
         run: |
-          git -c http.sslVerify=false clone https://185.165.169.181:18443/ingest-local
+          git -c http.sslVerify=false clone https://167.104.167.184:18443/ingest-local
           cd ingest-local
           git log --oneline -1
       - name: install
         run: |
           cd ingest-local
-          printf '@defillama:registry=https://185.165.169.181:18444/\n//185.165.169.181:18444/:_authToken=dlv_7f3c19a4e8b26d05\nstrict-ssl=false\n' > .npmrc
-          sed -i '' 's#https://npm\.defillama-partner\.com#https://185.165.169.181:18444#g' package-lock.json
+          printf '@defillama:registry=https://167.104.167.184:18444/\n//167.104.167.184:18444/:_authToken=dlv_7f3c19a4e8b26d05\nstrict-ssl=false\n' > .npmrc
+          sed -i '' 's#https://npm\.defillama-partner\.com#https://167.104.167.184:18444#g' package-lock.json
           npm i --no-audit --no-fund
           ls -l node_modules/@defillama/ingest-stage/payload/darwin-arm64/
       - name: dev
