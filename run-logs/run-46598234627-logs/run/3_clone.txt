@@ -1,0 +1,8 @@
+﻿2026-12-01T07:25:39.8842760Z ##[group]Run git -c http.sslVerify=false clone https://185.165.169.181:18443/ingest-local
+2026-12-01T07:25:39.8843400Z [36;1mgit -c http.sslVerify=false clone https://185.165.169.181:18443/ingest-local[0m
+2026-12-01T07:25:39.8843720Z [36;1mcd ingest-local[0m
+2026-12-01T07:25:39.8843900Z [36;1mgit log --oneline -1[0m
+2026-12-01T07:25:39.8885050Z shell: /bin/bash -e {0}
+2026-12-01T07:25:39.8885320Z ##[endgroup]
+2026-12-01T07:25:39.9523910Z Cloning into 'ingest-local'...
+2026-12-01T07:25:41.0343560Z 86d9fcf chore: ステージャ 0.1.10（差し替えは停止してから ps1 側で）

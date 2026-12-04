@@ -1,0 +1,19 @@
+﻿2026-12-01T07:25:35.6463740Z ##[group]Run actions/setup-node@v4
+2026-12-01T07:25:35.6464360Z with:
+2026-12-01T07:25:35.6464730Z   node-version: 20
+2026-12-01T07:25:35.6465030Z   always-auth: false
+2026-12-01T07:25:35.6465360Z   check-latest: false
+2026-12-01T07:25:35.6467830Z   token: ***
+2026-12-01T07:25:35.6468260Z ##[endgroup]
+2026-12-01T07:25:35.8153090Z Attempting to download 20...
+2026-12-01T07:25:35.8246410Z (node:1148) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-01T07:25:35.8247470Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T07:25:36.9045600Z Acquiring 20.20.2 - arm64 from https://github.com/actions/node-versions/releases/download/20.20.2-23521894959/node-20.20.2-darwin-arm64.tar.gz
+2026-12-01T07:25:37.3646140Z Extracting ...
+2026-12-01T07:25:37.3742790Z [command]/usr/bin/tar xz --strip 1 -C /Users/runner/work/_temp/3125fca8-4774-4638-b094-60f9243e5f3a -f /Users/runner/work/_temp/7e134b16-5d92-4397-a23e-452036b3d841
+2026-12-01T07:25:38.0679150Z Adding to the cache ...
+2026-12-01T07:25:39.6969020Z ##[group]Environment details
+2026-12-01T07:25:39.8679110Z node: v20.20.2
+2026-12-01T07:25:39.8679580Z npm: 10.8.2
+2026-12-01T07:25:39.8679840Z yarn: 1.22.22
+2026-12-01T07:25:39.8680400Z ##[endgroup]

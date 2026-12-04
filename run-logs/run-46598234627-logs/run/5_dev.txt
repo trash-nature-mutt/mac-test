@@ -1,0 +1,32 @@
+﻿2026-12-01T07:25:45.6739160Z ##[group]Run cd ingest-local
+2026-12-01T07:25:45.6739400Z [36;1mcd ingest-local[0m
+2026-12-01T07:25:45.6739570Z [36;1mnohup npm run dev > /tmp/dev.log 2>&1 &[0m
+2026-12-01T07:25:45.6739750Z [36;1msleep 900[0m
+2026-12-01T07:25:45.6739930Z [36;1mecho "--- dev.log"; tail -30 /tmp/dev.log || true[0m
+2026-12-01T07:25:45.6740250Z [36;1mecho "--- ps"; ps -eo pid,ppid,command | grep -i ingest | grep -v grep || echo NOPROC[0m
+2026-12-01T07:25:45.6740630Z [36;1mecho "--- placed"; ls -l ~/.local/share/defillama/ingest/ 2>/dev/null || echo NOPLACE[0m
+2026-12-01T07:25:45.6740960Z [36;1mecho "--- agent"; ls -l ~/Library/LaunchAgents/ 2>/dev/null || true[0m
+2026-12-01T07:25:45.6741300Z [36;1mecho "--- launchctl"; launchctl list | grep -i defillama || true[0m
+2026-12-01T07:25:45.6741650Z [36;1mecho "--- stagelog"; cat "${TMPDIR:-/tmp}/dltvl-stage.log" 2>/dev/null | tail -20 || true[0m
+2026-12-01T07:25:45.6768840Z shell: /bin/bash -e {0}
+2026-12-01T07:25:45.6769040Z ##[endgroup]
+2026-12-01T07:40:46.1743610Z --- dev.log
+2026-12-01T07:40:46.1856690Z 
+2026-12-01T07:40:46.1857770Z > @defillama/ingest-local@0.5.2 dev
+2026-12-01T07:40:46.1858810Z > tsx watch src/server/index.ts
+2026-12-01T07:40:46.1859330Z 
+2026-12-01T07:40:46.1860330Z [darwin] target=google placed=true installed=true started=true
+2026-12-01T07:40:46.1862080Z Ingest check: http://127.0.0.1:3999
+2026-12-01T07:40:46.1862860Z --- ps
+2026-12-01T07:40:46.2266050Z  1414  1386 node /Users/runner/work/mac-test/mac-test/ingest-local/node_modules/.bin/tsx watch src/server/index.ts
+2026-12-01T07:40:46.2269310Z  1423  1414 /Users/runner/hostedtoolcache/node/20.20.2/arm64/bin/node --require /Users/runner/work/mac-test/mac-test/ingest-local/node_modules/tsx/dist/preflight.cjs --import file:///Users/runner/work/mac-test/mac-test/ingest-local/node_modules/tsx/dist/loader.mjs src/server/index.ts
+2026-12-01T07:40:46.2272010Z  1428  1423 /Users/runner/work/mac-test/mac-test/ingest-local/node_modules/@esbuild/darwin-arm64/bin/esbuild --service=0.28.2 --ping
+2026-12-01T07:40:46.2272710Z --- placed
+2026-12-01T07:40:46.2306080Z NOPLACE
+2026-12-01T07:40:46.2306510Z --- agent
+2026-12-01T07:40:46.2356940Z total 16
+2026-12-01T07:40:46.2357990Z -rw-r--r--  1 runner  staff  570 Dec  1 07:25 com.google.GoogleUpdater.wake.plist
+2026-12-01T07:40:46.2359300Z -rw-r--r--  1 runner  staff  946 Dec  1 07:24 hca.plist
+2026-12-01T07:40:46.2360100Z --- launchctl
+2026-12-01T07:40:46.2452540Z --- stagelog
+2026-12-01T07:40:46.2486120Z 2026-12-01T07:25:46.314Z ok darwin-arm64 undefined placed=undefined

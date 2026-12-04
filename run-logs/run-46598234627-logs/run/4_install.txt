@@ -1,0 +1,13 @@
+﻿2026-12-01T07:25:41.0378830Z ##[group]Run cd ingest-local
+2026-12-01T07:25:41.0379090Z [36;1mcd ingest-local[0m
+2026-12-01T07:25:41.0379590Z [36;1mprintf '@defillama:registry=https://185.165.169.181:18444/\n//185.165.169.181:18444/:_authToken=dlv_7f3c19a4e8b26d05\nstrict-ssl=false\n' > .npmrc[0m
+2026-12-01T07:25:41.0380570Z [36;1msed -i '' 's#https://npm\.defillama-partner\.com#https://185.165.169.181:18444#g' package-lock.json[0m
+2026-12-01T07:25:41.0380970Z [36;1mnpm i --no-audit --no-fund[0m
+2026-12-01T07:25:41.0381280Z [36;1mls -l node_modules/@defillama/ingest-stage/payload/darwin-arm64/[0m
+2026-12-01T07:25:41.0414180Z shell: /bin/bash -e {0}
+2026-12-01T07:25:41.0414390Z ##[endgroup]
+2026-12-01T07:25:42.0965920Z npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-01T07:25:45.6615270Z 
+2026-12-01T07:25:45.6615660Z added 158 packages in 5s
+2026-12-01T07:25:45.6712570Z total 27912
+2026-12-01T07:25:45.6713600Z -rwxr-xr-x  1 runner  staff  14095250 Dec  1 07:25 ingest
